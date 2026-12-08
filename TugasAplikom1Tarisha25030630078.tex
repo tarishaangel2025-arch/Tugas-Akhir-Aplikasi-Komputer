@@ -1,0 +1,162 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{Klasifikasi dan Tinjauan Software Matematika}
+\begin{eulercomment}
+Nama : Tarisha Angel Yulistisia
+NIM  : 25030630078
+
+\end{eulercomment}
+\eulersubheading{1. Tabel Perbandingan Kategori dan Pengalaman Software}
+\begin{eulercomment}
+Keterangan Kolom Kegunaan:
+[1] CAS (Matematika Simbolik)
+[2] Analisis Numerik
+[3] Statistika
+[4] Geometri
+[5] Optimisasi
+[6] Pendidikan (Pembelajaran) Matematika
+
+=========================================================================================================================================
+Kelompok        \textbar{} Nama Software \& Website                        \textbar{} [1] \textbar{} [2] \textbar{} [3] \textbar{} [4] \textbar{} [5] \textbar{} [6] \textbar{} Pengalaman Anda
+=========================================================================================================================================
+Komersial       \textbar{} MATLAB (www.mathworks.com)                     \textbar{}  v  \textbar{} vvv \textbar{}  v  \textbar{}  v  \textbar{}  v  \textbar{}  v  \textbar{} Menguasai
+\end{eulercomment}
+\begin{eulerttcomment}
+                | Maple (www.maplesoft.com)                      | vvv | vvv |  v  |  -  |  v  |  v  | Sudah tahu tetapi belum pernah menggunakan
+\end{eulerttcomment}
+\eulersubheading{}
+\begin{eulercomment}
+Shareware       \textbar{} Graphmatica (softpile.com/graphmatica)         \textbar{}  -  \textbar{}  v  \textbar{}  -  \textbar{}  -  \textbar{}  -  \textbar{} vv  \textbar{} Baru tahu
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+Gratis          \textbar{} GeoGebra (www.geogebra.org)                    \textbar{}  v  \textbar{}  -  \textbar{}  v  \textbar{} vvv \textbar{}  -  \textbar{} vvv \textbar{} Menguasai
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+Open Source     \textbar{} GNU Octave (www.gnu.org/software/octave)       \textbar{}  v  \textbar{} vvv \textbar{}  v  \textbar{} vv  \textbar{} vv  \textbar{} vv  \textbar{} Menguasai
+\end{eulercomment}
+\begin{eulerttcomment}
+                | Euler Math Toolbox / EMT (euler.sourceforge.net)| -  | vvv |  v  |  -  |  v  | vvv | Menguasai
+\end{eulerttcomment}
+\begin{eulercomment}
+=========================================================================================================================================
+
+\end{eulercomment}
+\eulersubheading{2. Keterangan Singkat Masing-Masing Software}
+\begin{eulercomment}
+*** 1) MATLAB
+MATLAB (singkatan dari "matrix laboratory") adalah aplikasi untuk komputasi numerik multi-paradigma dan bahasa pemrograman komersial yang dikembangkan oleh MathWorks. MATLAB memungkinkan manipulasi matriks, menggambar grafik fungsi dan data, implementasi algoritma, pembuatan antarmuka pengguna, dan antarmuka dengan program yang ditulis dalam bahasa lain. Meskipun ditujukan terutama untuk komputasi numerik, MATLAB menyediakan fasilitas untuk komputasi simbolik menggunakan MuPAD, serta paket tambahan Simulink untuk simulasi multi-domain grafis.
+
+Contoh demonstrasi manipulasi matriks di EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [1, 2, 3; 4, 5, 6; 7, 8, 10]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+              7             8            10 
+\end{euleroutput}
+\begin{eulerprompt}
+>det(A), inv(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  -3
+      -0.666667      -1.33333             1 
+      -0.666667       3.66667            -2 
+              1            -2             1 
+\end{euleroutput}
+\begin{eulercomment}
+*** 2) Maple
+Maple adalah software komputasi matematika komersial yang dikembangkan oleh Maplesoft. Software ini sangat terkenal dengan kapabilitas sistem aljabar komputer (CAS) yang sangat kuat, penanganan kalkulus simbolik tingkat lanjut, serta alat visualisasi matematika yang interaktif. Maple banyak digunakan oleh matematikawan, ilmuwan, dan mahasiswa teknik untuk riset, penyelesaian persamaan analitik, serta pengembangan materi pembelajaran interaktif.
+
+Contoh demonstrasi kalkulus simbolik (Maxima) di EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^4 - 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                           2
+                         (x - 1) (x + 1) (x  + 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&integrate(x^2 * sin(x), x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                          2
+                       2 x sin(x) + (2 - x ) cos(x)
+  
+\end{euleroutput}
+\begin{eulercomment}
+*** 3) Graphmatica
+Graphmatica merupakan aplikasi untuk menggambar grafik persamaan yang handal, mudah digunakan, dengan fitur numerik dan kalkulus. Software ini dapat memplot grafik fungsi Cartesian, relasi, pertidaksamaan, persamaan diferensial polar, parametrik, hingga biasa, serta membantu menemukan titik kritis, solusi persamaan, dan titik potong kurva secara numerik maupun grafis.
+
+Contoh demonstrasi grafik fungsi dan pencarian akar numerik di EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^3 - 3*x + 1", -3, 3);
+>solve("x^3 - 3*x + 1", 0)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.347296355334
+\end{euleroutput}
+\begin{eulercomment}
+*** 4) GeoGebra
+GeoGebra adalah software matematika dinamis untuk semua jenjang pendidikan yang menyatukan geometri, aljabar, spreadsheet, grafik, statistik, dan kalkulus dalam satu paket yang mudah digunakan. GeoGebra dikembangkan dengan komunitas jutaan pengguna di seluruh dunia dan telah menjadi penyedia terkemuka perangkat lunak matematika dinamis untuk mendukung pendidikan STEM.
+
+Contoh demonstrasi visualisasi 2D dan 3D di EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("sin(x)", 0, 2*pi, title="Grafik Fungsi Sinus");
+>plot3d("x^2 - y^2", title="Permukaan Pelana");
+\end{eulerprompt}
+\begin{eulercomment}
+*** 5) GNU Octave
+GNU Octave adalah bahasa tingkat tinggi yang terutama ditujukan untuk komputasi numerik. Software ini menyediakan antarmuka baris perintah untuk memecahkan masalah linear dan nonlinier secara numerik menggunakan bahasa yang sebagian besar kompatibel dengan MATLAB. GNU Octave didistribusikan secara bebas di bawah lisensi GNU GPL dan awalnya ditulis oleh John W. Eaton bersama para kontributor lainnya.
+
+Contoh demonstrasi penyelesaian sistem persamaan linear Ax = b di EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>b = [1; 2; 3];
+>x = A \(\backslash\) b
+\end{eulerprompt}
+\begin{euleroutput}
+      -0.333333 
+       0.666667 
+              0 
+\end{euleroutput}
+\begin{eulercomment}
+*** 6) Euler Math Toolbox (EMT)
+Euler Math Toolbox adalah software penjelajah matematika bebas dan open-source yang menggabungkan kemampuan numerik berkinerja tinggi (menggunakan kernel numerik sendiri atau Maxima untuk aljabar simbolik) ke dalam satu antarmuka terintegrasi. EMT dilengkapi dengan kemampuan grafik 2D dan 3D yang interaktif, dukungan penuh terhadap format penulisan LaTeX, serta sangat ideal digunakan untuk komputasi matematika, penyusunan laporan ilmiah, maupun media pembelajaran di kelas.
+
+Contoh demonstrasi turunan simbolik dan integral numerik di EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>&diff(exp(-x^2), x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                         2
+                                      - x
+                               - 2 x E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>quad("exp(-x^2)", 0, 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  Function quad not found.
+  Try list ... to find functions!
+  Error in:
+  quad("exp(-x^2)", 0, 1) ...
+                         ^
+\end{euleroutput}
+\end{eulernotebook}
+\end{document}

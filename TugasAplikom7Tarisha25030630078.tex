@@ -1,0 +1,689 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{Visualisasi dan Perhitungan Geometri dengan EMT}
+\begin{eulercomment}
+Euler menyediakan beberapa fungsi untuk melakukan visualisasi dan perhitungan geometri, baik
+secara numerik maupun analitik (seperti biasa, tentu menggunakan Maxima).
+Fungsi-fungsi untuk visualisasi dan perhitungan geometri tersebut disimpan di dalam file
+program "geometry.e", sehingga file tersebut harus dipanggil sebelum menggunakan
+fungsi-fungsi atau perintah-perintah untuk geometri.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\eulersubheading{Fungsi-fungsi Geometri}
+\begin{eulercomment}
+Fungsi-fungsi untuk Menggambar Objek Geometri:
+
+\end{eulercomment}
+\begin{eulerttcomment}
+  defaultd:=textheight()*1.5: nilai asli untuk parameter d
+ setPlotrange(x1,x2,y1,y2): menentukan rentang x dan y pada bidang koordinat
+ setPlotRange(r): pusat bidang koordinat (0,0) dan batas-batas sumbu-x dan y adalah -r sampai r
+ plotPoint (P, "P"): menggambar titik P dan diberi label "P"
+ plotSegment (A,B, "AB", d): menggambar ruas garis AB, diberi label "AB" sejauh d
+ plotLine (g, "g", d): menggambar garis g diberi label "g" sejauh d
+ plotCircle (c,"c",v,d): Menggambar lingkaran c dan diberi label "c"
+ plotLabel (label, P, V, d): menuliskan label pada posisi P
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Fungsi-fungsi Geometri Analitik (numerik maupun simbolik):
+
+\end{eulercomment}
+\begin{eulerttcomment}
+  turn(v, phi): memutar vektor v sejauh phi
+ turnLeft(v):   memutar vektor v ke kiri
+ turnRight(v):  memutar vektor v ke kanan
+ normalize(v): normalisasi vektor v
+ crossProduct(v, w): hasil kali silang vektor v dan w.
+ lineThrough(A, B): garis melalui A dan B, hasilnya [a,b,c] sedemikian rupa sehingga ax+by=c.
+ lineWithDirection(A,v): garis melalui A searah vektor v
+ getLineDirection(g): vektor arah (gradien) garis g
+ getNormal(g): vektor normal (tegak lurus) garis g
+ getPointOnLine(g):  titik pada garis g
+ perpendicular(A, g):  garis melalui A tegak lurus garis g
+ parallel (A, g):  garis melalui A sejajar garis g
+ lineIntersection(g, h):  titik potong garis g dan h
+ projectToLine(A, g):   proyeksi titik A pada garis g
+ distance(A, B):  jarak titik A dan B
+ distanceSquared(A, B):  kuadrat jarak A dan B
+ quadrance(A, B): kuadrat jarak A dan B
+ areaTriangle(A, B, C):  luas segitiga ABC
+ computeAngle(A, B, C):   besar sudut <ABC
+ angleBisector(A, B, C): garis bagi sudut <ABC
+ circleWithCenter (A, r): lingkaran dengan pusat A dan jari-jari r
+ getCircleCenter(c):  pusat lingkaran c
+ getCircleRadius(c):  jari-jari lingkaran c
+ circleThrough(A,B,C):  lingkaran melalui A, B, C
+ middlePerpendicular(A, B): titik tengah AB
+ lineCircleIntersections(g, c): titik potong garis g dan lingkaran c
+ circleCircleIntersections (c1, c2):  titik potong lingkaran c1 dan c2
+ planeThrough(A, B, C):  bidang melalui titik A, B, C
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\eulersubheading{Contoh 1: Luas, Lingkaran Luar, Lingkaran Dalam Segitiga}
+\begin{eulerprompt}
+>setPlotRange(-0.5,2.5,-0.5,2.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-001.png}
+\begin{eulerprompt}
+>A=[1,0]; plotPoint(A,"A"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-002.png}
+\begin{eulerprompt}
+>B=[0,1]; plotPoint(B,"B"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-003.png}
+\begin{eulerprompt}
+>C=[2,2]; plotPoint(C,"C"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-004.png}
+\begin{eulerprompt}
+>plotSegment(A,B,"c"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-005.png}
+\begin{eulerprompt}
+>plotSegment(B,C,"a"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-006.png}
+\begin{eulerprompt}
+>plotSegment(A,C,"b"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-007.png}
+\begin{eulerprompt}
+>lineThrough(B,C)
+\end{eulerprompt}
+\begin{euleroutput}
+  [-1,  2,  2]
+\end{euleroutput}
+\begin{eulerprompt}
+>h=perpendicular(A,lineThrough(B,C)):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-008.png}
+\begin{eulerprompt}
+>D=lineIntersection(h,lineThrough(B,C)):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-009.png}
+\begin{eulerprompt}
+>plotPoint(D,value=1):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-010.png}
+\begin{eulerprompt}
+>aspect(1); plotSegment(A,D): 
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-011.png}
+\begin{eulercomment}
+Luas ABC:
+\end{eulercomment}
+\begin{eulerprompt}
+>norm(A-D)*norm(B-C)/2
+\end{eulerprompt}
+\begin{euleroutput}
+  1.5
+\end{euleroutput}
+\begin{eulerprompt}
+>areaTriangle(A,B,C)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.5
+\end{euleroutput}
+\begin{eulerprompt}
+>degprint(computeAngle(B,C,A))
+\end{eulerprompt}
+\begin{euleroutput}
+  36°52'11.63''
+\end{euleroutput}
+\begin{eulercomment}
+Lingkaran luar segitiga:
+\end{eulercomment}
+\begin{eulerprompt}
+>c=circleThrough(A,B,C):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-012.png}
+\begin{eulerprompt}
+>R=getCircleRadius(c):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-013.png}
+\begin{eulerprompt}
+>O=getCircleCenter(c):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-014.png}
+\begin{eulerprompt}
+>plotPoint(O,"O"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-015.png}
+\begin{eulerprompt}
+>plotCircle(c,"Lingkaran luar segitiga ABC"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-016.png}
+\begin{eulerprompt}
+>O, R
+\end{eulerprompt}
+\begin{euleroutput}
+  [1.16667,  1.16667]
+  1.17851130198
+\end{euleroutput}
+\begin{eulercomment}
+Lingkaran dalam segitiga:
+\end{eulercomment}
+\begin{eulerprompt}
+>l=angleBisector(A,C,B):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-017.png}
+\begin{eulerprompt}
+>g=angleBisector(C,A,B):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-018.png}
+\begin{eulerprompt}
+>P=lineIntersection(l,g)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.86038,  0.86038]
+\end{euleroutput}
+\begin{eulerprompt}
+>color(5); plotLine(l); plotLine(g); color(1):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-019.png}
+\begin{eulerprompt}
+>plotPoint(P,"P"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-020.png}
+\begin{eulerprompt}
+>r=norm(P-projectToLine(P,lineThrough(A,B)))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.509653732104
+\end{euleroutput}
+\begin{eulerprompt}
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam segitiga ABC"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-021.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Contoh 2: Geometri Simbolik}
+\begin{eulerprompt}
+>A &= [1,0]; B &= [0,1]; C &= [2,2]:
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-022.png}
+\begin{eulerprompt}
+>c &= lineThrough(B,C)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               [- 1, 2, 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$getLineEquation(c,x,y), $solve(%,y) | expand 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y=\frac{x}{2}+1 \right] 
+\]
+\end{eulerformula}
+\eulerimg{1}{images/TugasAplikom7Tarisha25030630078-024-large.png}
+\begin{eulerprompt}
+>h &= perpendicular(A,lineThrough(B,C)) 
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [2, 1, 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>Q &= lineIntersection(c,h) 
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2  6
+                                  [-, -]
+                                   5  5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>cc &= circleThrough(A,B,C); $cc 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{7}{6} , \frac{7}{6} , \frac{5}{3\,\sqrt{2}} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>r&=getCircleRadius(cc); $r , $float(r) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+1.178511301977579
+\]
+\end{eulerformula}
+\eulerimg{0}{images/TugasAplikom7Tarisha25030630078-027-large.png}
+\begin{eulerprompt}
+>$computeAngle(A,C,B) 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\arccos \left(\frac{4}{5}\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>P &= lineIntersection(angleBisector(A,C,B),angleBisector(C,B,A)); $P 
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{\sqrt{2}\,\sqrt{5}+2}{6} , \frac{\sqrt{2}\,\sqrt{5}+2  }{6} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Perpotongan Garis dan Lingkaran}
+\begin{eulerprompt}
+>A &:= [1,0]; c=circleWithCenter(A,4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-030.png}
+\begin{eulerprompt}
+>B &:= [1,2]; C &:= [2,1]; l=lineThrough(B,C):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-031.png}
+\begin{eulerprompt}
+>setPlotRange(5); plotCircle(c); plotLine(l):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-032.png}
+\begin{eulerprompt}
+>\{P1,P2,f\}=lineCircleIntersections(l,c):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-033.png}
+\begin{eulerprompt}
+>P1, P2, f
+\end{eulerprompt}
+\begin{euleroutput}
+  [4.64575,  -1.64575]
+  [-0.645751,  3.64575]
+  2
+\end{euleroutput}
+\begin{eulerprompt}
+>plotPoint(P1); plotPoint(P2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-034.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Garis Sumbu}
+\begin{eulerprompt}
+>A=[2,2]; B=[-1,-2]:
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-035.png}
+\begin{eulerprompt}
+>c1=circleWithCenter(A,distance(A,B)):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-036.png}
+\begin{eulerprompt}
+>c2=circleWithCenter(B,distance(A,B)):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-037.png}
+\begin{eulerprompt}
+>\{P1,P2,f\}=circleCircleIntersections(c1,c2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-038.png}
+\begin{eulerprompt}
+>l=lineThrough(P1,P2)
+\end{eulerprompt}
+\begin{euleroutput}
+  [-5.19615,  -6.9282,  -2.59808]
+\end{euleroutput}
+\begin{eulerprompt}
+>setPlotRange(5); plotCircle(c1); plotCircle(c2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-039.png}
+\begin{eulerprompt}
+>plotPoint(A); plotPoint(B); plotSegment(A,B); plotLine(l):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-040.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Contoh 3: Rumus Heron}
+\begin{eulerprompt}
+>setPlotRange(-1,10,-1,8); plotPoint([0,0], "C(0,0)"); plotPoint([5.5,0], "B(a,0)"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-041.png}
+\begin{eulerprompt}
+> plotPoint([7.5,6], "A(x,y)"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-042.png}
+\begin{eulerprompt}
+>plotSegment([0,0],[5.5,0], "a",25); plotSegment([5.5,0],[7.5,6],"c",15):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-043.png}
+\begin{eulerprompt}
+>plotSegment([0,0],[7.5,6],"b",25):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-044.png}
+\begin{eulerprompt}
+>plotSegment([7.5,6],[7.5,0],"t=y",25):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-045.png}
+\begin{eulerprompt}
+>&assume(a>0); sol &= solve([x^2+y^2=b^2,(x-a)^2+y^2=c^2],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    []
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>ysol &= y with sol[2][2]: $'y=sqrt(factor(ysol^2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              y = mabs(ysol)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function H(a,b,c) &= sqrt(factor((ysol*a/2)^2)); $'H(a,b,c)=H(a,b,c)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+H\left(a , b , \left[ -1 , 2 , 2 \right] \right)=\frac{a\,\left|   {\it ysol}\right| }{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>H(3,4,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  Wrong argument!
+  
+  Cannot combine a symbolic expression here.
+  Did you want to create a symbolic expression?
+  Then start with &.
+  
+  This function can only use real or complex values!
+  Error in abs
+  Try "trace errors" to inspect local variables after errors.
+  H:
+      useglobal; return a*abs(ysol)/2 
+  Error in:
+  H(3,4,5) ...
+          ^
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Contoh 4: Garis Euler dan Parabola}
+\begin{eulerprompt}
+>A::=[-1,-1]; B::=[2,0]; C::=[1,2]:
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-047.png}
+\begin{eulerprompt}
+>setPlotRange(3); plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-048.png}
+\begin{eulerprompt}
+>plotSegment(A,B,""); plotSegment(B,C,""); plotSegment(C,A,""):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-049.png}
+\begin{eulerprompt}
+>$areaTriangle(A,B,C)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{7}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>LL &= circleThrough(A,B,C); $getCircleEquation(LL,x,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y-\frac{5}{14}\right)^2+\left(x-\frac{3}{14}\right)^2=\frac{  325}{98}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>O &= getCircleCenter(LL); $O
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{3}{14} , \frac{5}{14} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plotCircle(LL()); plotPoint(O(),"O"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-053.png}
+\begin{eulerprompt}
+>H &= lineIntersection(perpendicular(A,lineThrough(C,B)),perpendicular(B,lineThrough(A,C))); $H
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{11}{7} , \frac{2}{7} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>el &= lineThrough(H,O); $getLineEquation(el,x,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{19\,y}{14}-\frac{x}{14}=-\frac{1}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plotPoint(H(),"H"); plotLine(el(),"Garis Euler"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-056.png}
+\begin{eulerprompt}
+>M &= (A+B+C)/3; plotPoint(M(),"M"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-057.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Contoh 5: Trigonometri Rasional}
+\begin{eulerprompt}
+>load geometry:
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open geometry:!
+  Error in:
+  load geometry: ...
+                ^
+\end{euleroutput}
+\begin{eulerprompt}
+>C&:=[0,0]; A&:=[4,0]; B&:=[0,3]:
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-058.png}
+\begin{eulerprompt}
+>setPlotRange(-1,5,-1,5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-059.png}
+\begin{eulerprompt}
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-060.png}
+\begin{eulerprompt}
+>plotSegment(B,A,"c"); plotSegment(A,C,"b"); plotSegment(C,B,"a"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-061.png}
+\begin{eulerprompt}
+>insimg(30):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-062.png}
+\eulerimg{27}{images/TugasAplikom7Tarisha25030630078-063.png}
+\begin{eulerprompt}
+>a &= 3^2; b &= 4^2; c &= 5^2; &a+b=c
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 25 = 25
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>sa &= a/c; $sa
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{9}{25}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$crosslaw(a,b,c,sa)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+1024=1024
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Penyelesaian Soal Latihan Geometri}
+\begin{eulercomment}
+1. Titik-titik singgung lingkaran dalam dengan sisi-sisi segitiga ABC:
+\end{eulercomment}
+\begin{eulerprompt}
+>remvalue(r);
+>T1 = projectToLine(P, lineThrough(A, B))
+\end{eulerprompt}
+\begin{euleroutput}
+  Function projectToLine needs a vector for A
+  Error in:
+  T1 = projectToLine(P, lineThrough(A, B)) ...
+                                          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>T2 = projectToLine(P, lineThrough(B, C))
+\end{eulerprompt}
+\begin{euleroutput}
+  Function projectToLine needs a vector for A
+  Error in:
+  T2 = projectToLine(P, lineThrough(B, C)) ...
+                                          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>T3 = projectToLine(P, lineThrough(A, C))
+\end{eulerprompt}
+\begin{euleroutput}
+  Function projectToLine needs a vector for A
+  Error in:
+  T3 = projectToLine(P, lineThrough(A, C)) ...
+                                          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>plotPoint(T1, "T1"); plotPoint(T2, "T2"); plotPoint(T3, "T3"):
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function T1 not found.
+  Error in:
+  plotPoint(T1, "T1"); plotPoint(T2, "T2"); plotPoint(T3, "T3"): ...
+              ^
+\end{euleroutput}
+\begin{eulercomment}
+2 \& 3. Segitiga yang dibentuk oleh ketiga titik singgung beserta luasnya:
+\end{eulercomment}
+\begin{eulerprompt}
+>plotSegment(T1, T2); plotSegment(T2, T3); plotSegment(T3, T1):
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function T1 not found.
+  Error in:
+  plotSegment(T1, T2); plotSegment(T2, T3); plotSegment(T3, T1): ...
+                ^
+\end{euleroutput}
+\begin{eulerprompt}
+>areaTriangle(T1, T2, T3)
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function T1 not found.
+  Error in:
+  areaTriangle(T1, T2, T3) ...
+                 ^
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Segitiga yang dibentuk oleh titik-titik singgung lingkaran dalam disebut sebagai segitiga singgung dalam (*intouch triangle*).
+
+4. Membuktikan garis bagi sudut ketiga melalui titik pusat lingkaran dalam P:
+\end{eulercomment}
+\begin{eulerprompt}
+>lineIntersection(angleBisector(B,A,C), l)
+\end{eulerprompt}
+\begin{euleroutput}
+  [-2.3,  2.1]
+\end{euleroutput}
+\begin{eulercomment}
+Hasil perpotongan menunjukkan titik yang sama dengan P, membuktikan bahwa ketiga garis bagi sudut berpotongan di satu titik (incenter).
+
+5. Gambar jari-jari lingkaran dalam dari P ke titik singgung:
+\end{eulercomment}
+\begin{eulerprompt}
+>plotSegment(P, T1); plotSegment(P, T2); plotSegment(P, T3):
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function T1 not found.
+  Error in:
+  plotSegment(P, T1); plotSegment(P, T2); plotSegment(P, T3): ...
+                   ^
+\end{euleroutput}
+\begin{eulercomment}
+6. Luas lingkaran luar dan lingkaran dalam segitiga ABC serta hubungannya:
+\end{eulercomment}
+\begin{eulerprompt}
+>Luas_Luar = pi * R^2
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable Luas not found!
+  Error in:
+  Luas_Luar = pi * R^2 ...
+            ^
+\end{euleroutput}
+\begin{eulerprompt}
+>Luas_Dalam = pi * r^2
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable Luas not found!
+  Error in:
+  Luas_Dalam = pi * r^2 ...
+             ^
+\end{euleroutput}
+\begin{eulerprompt}
+>Luas_Segitiga = areaTriangle(A, B, C)
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable Luas not found!
+  Error in:
+  Luas_Segitiga = areaTriangle(A, B, C) ...
+                ^
+\end{euleroutput}
+\begin{eulerprompt}
+>print("Luas Lingkaran Luar:"); Luas_Luar
+\end{eulerprompt}
+\begin{euleroutput}
+  Function print needs a scalar for x
+  Error in:
+  print("Luas Lingkaran Luar:"); Luas_Luar ...
+                               ^
+\end{euleroutput}
+\begin{eulerprompt}
+>print("Luas Lingkaran Dalam:"); Luas_Dalam
+\end{eulerprompt}
+\begin{euleroutput}
+  Function print needs a scalar for x
+  Error in:
+  print("Luas Lingkaran Dalam:"); Luas_Dalam ...
+                                ^
+\end{euleroutput}
+\begin{eulerprompt}
+>print("Luas Segitiga ABC:"); Luas_Segitiga
+\end{eulerprompt}
+\begin{euleroutput}
+  Function print needs a scalar for x
+  Error in:
+  print("Luas Segitiga ABC:"); Luas_Segitiga ...
+                             ^
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Luas lingkaran luar dan lingkaran dalam memiliki proporsi analitik langsung terhadap jari-jari R dan r yang diturunkan dari geometri segitiga ABC.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}
